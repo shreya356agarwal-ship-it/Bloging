@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Content Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; height: 70px;">
+            <a href="index.html" class="logo">WriteSpace</a>
+            <div class="nav-links">
+                <a href="auth.html">Sign In</a>
+                <a href="auth.html" class="btn btn-primary">Start Writing</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero container">
+            <h1>A simple, powerful place to write.</h1>
+            <p>No distractions. Just a clean editor, a reliable archive, and the tools you need to publish your best work.</p>
+            <div style="display: flex; gap: 16px; justify-content: center; margin-top: 32px;">
+                <a href="auth.html" class="btn btn-primary">Start your blog</a>
+                <a href="#feed" class="btn btn-outline">Read existing posts</a>
+            </div>
+        </section>
+
+        <section id="feed" style="background: var(--bg-surface); border-top: 1px solid var(--border); padding-bottom: 150px;">
+            <div class="container">
+                <div class="blog-grid" id="blogGrid">
+                    <!-- Posts will be injected here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer style="background: var(--bg-primary); padding: 60px 0; border-top: 1px solid var(--border); text-align: center; color: var(--text-secondary); font-size: 0.85rem;">
+        <p>&copy; 2026 WriteSpace. A clean content platform.</p>
+    </footer>
+
+    <script src="engine.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('blogGrid');
+            const posts = window.BlogEngine.getPosts('published');
+
+            if (posts.length === 0) {
+                grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 100px; font-weight: 500;">No posts have been published yet.</div>';
+                return;
+            }
+
+            grid.innerHTML = posts.map(post => `
+                <a href="post.html?id=${post.id}" class="card">
+                    <div class="card-img" style="background-image: url('${post.image}')"></div>
+                    <div class="card-content">
+                        <span class="card-category">${post.category}</span>
+                        <h3 class="card-title">${post.title}</h3>
+                        <div class="card-meta">
+                            <span>${post.author}</span>
+                            <span>${new Date(post.date).toLocaleDateString()}</span>
+                        </div>
+                    </div>
+                </a>
+            `).join('');
+        });
+    </script>
+</body>
+</html>
